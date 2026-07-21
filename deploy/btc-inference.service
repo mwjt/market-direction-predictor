@@ -1,0 +1,18 @@
+[Unit]
+Description=BTC inference service
+After=network-online.target btc-collector.service
+Wants=network-online.target
+Requires=btc-collector.service
+
+[Service]
+Type=simple
+User=btc
+WorkingDirectory=/opt/btc_predictor
+Environment=PYTHONUNBUFFERED=1
+# Environment=BTC_INFERENCE_PORT=8001
+ExecStart=/opt/btc_predictor/.venv/bin/python -m inference.predict
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

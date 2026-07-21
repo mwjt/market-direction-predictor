@@ -1,0 +1,19 @@
+[Unit]
+Description=BTC data collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=btc
+WorkingDirectory=/opt/btc_predictor
+Environment=PYTHONUNBUFFERED=1
+# Uncomment / adjust to override defaults (see common/config.py):
+# Environment=BTC_KLINE_INTERVAL=1m
+# Environment=BTC_COLLECTOR_PORT=8000
+ExecStart=/opt/btc_predictor/.venv/bin/python -m collector.collector
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
